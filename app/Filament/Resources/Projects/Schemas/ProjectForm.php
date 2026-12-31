@@ -2,9 +2,8 @@
 
 namespace App\Filament\Resources\Projects\Schemas;
 
-use App\Models\Skill;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Components\Section;
@@ -16,11 +15,13 @@ class ProjectForm
     {
         return $schema
             ->components([
+
                 Section::make('Project Information')
                     ->description('Define the project and how it should appear on your portfolio.')
                     ->icon('heroicon-o-briefcase')
                     ->columnSpanFull()
                     ->schema([
+
                         TextInput::make('title')
                             ->label('Project Title')
                             ->placeholder('e.g. Portfolio Website')
@@ -38,7 +39,8 @@ class ProjectForm
                             ->label('Short Description')
                             ->placeholder('Brief description of the project...')
                             ->rows(3)
-                            ->maxLength(500),
+                            ->maxLength(500)
+                            ->columnSpanFull(),
 
                         TextInput::make('project_url')
                             ->label('Project URL')
@@ -46,28 +48,27 @@ class ProjectForm
                             ->url()
                             ->maxLength(255),
 
-                        Select::make('technologies')
-                            ->label('Technologies')
-                            ->options(
-                                Skill::query()
-                                    ->where('is_active', true)
-                                    ->orderBy('sort_order')
-                                    ->orderBy('name')
-                                    ->pluck('name', 'id')
-                                    ->toArray()
-                            )
-                            ->searchable()
-                            ->preload()
-                            ->placeholder('Select technologies')
-                            ->helperText('Select the skills/technologies used in this project.'),
+                        TagsInput::make('technologies')
+                            ->label('Technologies Used')
+                            ->placeholder('Enter technology and press Enter')
+                            ->suggestions([
+                                'PHP',
+                                'Core PHP',
+                                'Laravel',
+                                'CodeIgniter',
+                                'WordPress',
+                                'MySQL',
+                                'JavaScript',
+                                'HTML',
+                                'CSS',
+                                'Bootstrap',
+                                'REST API',
+                                'Git',
+                            ])
+                            ->splitKeys(['Tab', ','])
+                            ->helperText('Enter each technology and press Enter.')
+                            ->columnSpanFull(),
 
-                        TextInput::make('sort_order')
-                            ->label('Sort Order')
-                            ->numeric()
-                            ->minValue(0)
-                            ->default(0)
-                            ->required()
-                            ->helperText('Lower numbers appear first.'),
                     ])
                     ->columns(2),
 
@@ -76,6 +77,7 @@ class ProjectForm
                     ->icon('heroicon-o-photo')
                     ->columnSpanFull()
                     ->schema([
+
                         FileUpload::make('image')
                             ->label('Project Image')
                             ->image()
@@ -83,7 +85,9 @@ class ProjectForm
                             ->directory('projects')
                             ->imageEditor()
                             ->maxSize(5120),
+
                     ]),
+
             ]);
     }
 }

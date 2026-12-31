@@ -2,8 +2,6 @@
 
 namespace App\Filament\Resources\Skills\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
@@ -16,21 +14,26 @@ class SkillsTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
-                    ->label('Skill')
-                    ->searchable()
-                    ->sortable(),
-
                 TextColumn::make('category')
                     ->label('Category')
-                    ->badge()
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->weight('bold'),
 
-                TextColumn::make('proficiency')
-                    ->label('Proficiency')
-                    ->suffix('%')
-                    ->sortable(),
+                TextColumn::make('icon')
+                    ->label('Icon Name')
+                    ->toggleable(),
+
+                TextColumn::make('skills')
+                    ->label('Skills')
+                    ->searchable()
+                    ->wrap(),
+
+                TextColumn::make('short_description')
+                    ->label('Short Description')
+                    ->limit(60)
+                    ->wrap()
+                    ->toggleable(),
 
                 TextColumn::make('sort_order')
                     ->label('Order')
@@ -40,25 +43,11 @@ class SkillsTable
                     ->label('Active')
                     ->boolean()
                     ->sortable(),
-
-                TextColumn::make('created_at')
-                    ->label('Created')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('sort_order')
-            ->filters([
-                //
-            ])
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }

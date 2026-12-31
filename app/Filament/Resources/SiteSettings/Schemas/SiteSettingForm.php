@@ -3,9 +3,9 @@
 namespace App\Filament\Resources\SiteSettings\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class SiteSettingForm
@@ -19,7 +19,6 @@ class SiteSettingForm
                 // Personal Information
                 // =====================================================
                 Section::make('Personal Information')
-                    ->description('Basic information displayed throughout your portfolio.')
                     ->icon('heroicon-o-user')
                     ->columnSpanFull()
                     ->schema([
@@ -39,8 +38,22 @@ class SiteSettingForm
                             ->label('Short Bio')
                             ->rows(4)
                             ->maxLength(1000)
-                            ->placeholder('A short introduction about yourself.')
-                            ->columnSpanFull(),
+                            ->placeholder('A short introduction about yourself.'),
+
+                        FileUpload::make('resume')
+                            ->label('Upload Resume / CV')
+                            ->disk('public')
+                            ->directory('site-settings/resume')
+                            ->visibility('public')
+                            ->acceptedFileTypes([
+                                'application/pdf',
+                                'application/msword',
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                            ])
+                            ->maxSize(5120)
+                            ->downloadable()
+                            ->openable()
+                            ->helperText('Formats: PDF, DOC, DOCX. Maximum file size: 5 MB.'),
 
                         Textarea::make('about')
                             ->label('About')
@@ -55,7 +68,6 @@ class SiteSettingForm
                 // Branding & Hero
                 // =====================================================
                 Section::make('Branding & Hero')
-                    ->description('Manage your portfolio logo and Hero section background image.')
                     ->icon('heroicon-o-photo')
                     ->columnSpanFull()
                     ->schema([
@@ -72,8 +84,7 @@ class SiteSettingForm
                                 'image/png',
                                 'image/webp',
                                 'image/svg+xml',
-                            ])
-                            ->helperText('Upload your portfolio logo. Recommended: PNG or SVG.'),
+                            ]),
 
                         FileUpload::make('profile_image')
                             ->label('Hero Background Image')
@@ -87,17 +98,16 @@ class SiteSettingForm
                                 'image/jpeg',
                                 'image/png',
                                 'image/webp',
-                            ])
-                            ->helperText('This image is used as the background image of the Hero section.')
-                            ->columnSpanFull(),
+                            ]),
+                            // ->columnSpanFull(),
                     ])
                     ->columns(2),
+
 
                 // =====================================================
                 // Contact Information
                 // =====================================================
                 Section::make('Contact Information')
-                    ->description('Contact details displayed in the portfolio.')
                     ->icon('heroicon-o-envelope')
                     ->columnSpanFull()
                     ->schema([
@@ -124,7 +134,6 @@ class SiteSettingForm
                 // Social Links
                 // =====================================================
                 Section::make('Social Links')
-                    ->description('Add links to your professional and social profiles.')
                     ->icon('heroicon-o-share')
                     ->columnSpanFull()
                     ->schema([
@@ -140,23 +149,6 @@ class SiteSettingForm
                             ->maxLength(255)
                             ->placeholder('https://www.linkedin.com/in/username'),
 
-                        TextInput::make('facebook_url')
-                            ->label('Facebook')
-                            ->url()
-                            ->maxLength(255)
-                            ->placeholder('https://www.facebook.com/username'),
-
-                        TextInput::make('instagram_url')
-                            ->label('Instagram')
-                            ->url()
-                            ->maxLength(255)
-                            ->placeholder('https://www.instagram.com/username'),
-
-                        TextInput::make('twitter_url')
-                            ->label('Twitter / X')
-                            ->url()
-                            ->maxLength(255)
-                            ->placeholder('https://x.com/username'),
                     ])
                     ->columns(2),
             ]);

@@ -18,7 +18,6 @@ class SiteSettingInfolist
                 // Personal Information
                 // =====================================================
                 Section::make('Personal Information')
-                    ->description('Basic portfolio information.')
                     ->icon('heroicon-o-user')
                     ->schema([
                         TextEntry::make('name')
@@ -31,43 +30,28 @@ class SiteSettingInfolist
 
                         TextEntry::make('short_bio')
                             ->label('Short Bio')
-                            ->placeholder('-')
-                            ->columnSpanFull(),
+                            ->placeholder('-'),
+
+                        ImageEntry::make('resume')
+                            ->label('Resume / CV')
+                            ->disk('public')
+                            ->height(100)
+                            ->placeholder('-'),
 
                         TextEntry::make('about')
                             ->label('About')
                             ->placeholder('-')
                             ->columnSpanFull(),
                     ])
-                    ->columns(2),
+                    ->columns(2)
+                    ->columnSpanFull(),
 
-                // =====================================================
-                // Branding & Hero
-                // =====================================================
-                Section::make('Branding & Hero')
-                    ->description('Portfolio logo and Hero section background image.')
-                    ->icon('heroicon-o-photo')
-                    ->schema([
-                        ImageEntry::make('logo')
-                            ->label('Logo')
-                            ->disk('public')
-                            ->height(100)
-                            ->placeholder('-'),
-
-                        ImageEntry::make('profile_image')
-                            ->label('Hero Background Image')
-                            ->disk('public')
-                            ->height(180)
-                            ->placeholder('-')
-                            ->columnSpanFull(),
-                    ])
-                    ->columns(2),
+                
 
                 // =====================================================
                 // Contact Information
                 // =====================================================
                 Section::make('Contact Information')
-                    ->description('Contact details displayed on the portfolio.')
                     ->icon('heroicon-o-envelope')
                     ->schema([
                         TextEntry::make('email')
@@ -82,13 +66,13 @@ class SiteSettingInfolist
                             ->label('Location')
                             ->placeholder('-'),
                     ])
-                    ->columns(3),
+                    ->columns(3)
+                    ->columnSpanFull(),
 
                 // =====================================================
                 // Social Links
                 // =====================================================
                 Section::make('Social Links')
-                    ->description('Professional and social profile links.')
                     ->icon('heroicon-o-share')
                     ->schema([
                         TextEntry::make('github_url')
@@ -100,21 +84,28 @@ class SiteSettingInfolist
                             ->label('LinkedIn')
                             ->placeholder('-')
                             ->url(fn ($record) => $record->linkedin_url, shouldOpenInNewTab: true),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull(),
 
-                        TextEntry::make('facebook_url')
-                            ->label('Facebook')
-                            ->placeholder('-')
-                            ->url(fn ($record) => $record->facebook_url, shouldOpenInNewTab: true),
+                // =====================================================
+                // Branding & Hero
+                // =====================================================
+                Section::make('Branding & Hero')
+                    ->icon('heroicon-o-photo')
+                    ->schema([
+                        ImageEntry::make('logo')
+                            ->label('Logo')
+                            ->disk('public')
+                            ->height(100)
+                            ->placeholder('-'),
 
-                        TextEntry::make('instagram_url')
-                            ->label('Instagram')
+                        ImageEntry::make('profile_image')
+                            ->label('Hero Background Image')
+                            ->disk('public')
+                            ->height(180)
                             ->placeholder('-')
-                            ->url(fn ($record) => $record->instagram_url, shouldOpenInNewTab: true),
-
-                        TextEntry::make('twitter_url')
-                            ->label('Twitter / X')
-                            ->placeholder('-')
-                            ->url(fn ($record) => $record->twitter_url, shouldOpenInNewTab: true),
+                            ->columnSpanFull(),
                     ])
                     ->columns(2),
 

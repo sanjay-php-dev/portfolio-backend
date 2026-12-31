@@ -13,13 +13,11 @@ class SiteSetting extends Model
         'about',
         'logo',
         'profile_image',
+        'resume',
         'email',
         'phone',
         'location',
         'github_url',
         'linkedin_url',
-        'facebook_url',
-        'instagram_url',
-        'twitter_url',
     ];
 }

@@ -10,9 +10,12 @@ class Project extends Model
         'title',
         'slug',
         'description',
-        'image',
         'project_url',
         'technologies',
-        'sort_order',
+        'image',
+    ];
+
+    protected $casts = [
+        'technologies' => 'array',
     ];
 }

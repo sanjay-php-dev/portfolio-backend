@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Projects\Tables;
 
-use App\Models\Skill;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -22,26 +21,22 @@ class ProjectsTable
                     ->square(),
 
                 TextColumn::make('title')
+                    ->label('Project Title')
                     ->searchable()
                     ->sortable(),
 
                 TextColumn::make('slug')
+                    ->label('Slug')
                     ->searchable()
                     ->toggleable(),
 
                 TextColumn::make('technologies')
                     ->label('Technologies')
-                    ->getStateUsing(function ($record): string {
-                        $skillIds = $record->technologies;
-
-                        if (empty($skillIds)) {
-                            return '-';
-                        }
-
-                        return Skill::query()
-                            ->where('id', $skillIds)
-                            ->value('name');
-                    })
+                    ->badge()
+                    ->color('primary')
+                    ->limitList(5)
+                    ->expandableLimitedList()
+                    ->placeholder('No technologies')
                     ->wrap(),
 
                 TextColumn::make('project_url')
@@ -51,11 +46,13 @@ class ProjectsTable
                     ->openUrlInNewTab()
                     ->toggleable(),
 
-                TextColumn::make('sort_order')
-                    ->label('Order')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('created_at')
+                    ->label('Created Date')
+                    ->date('d M Y')
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])

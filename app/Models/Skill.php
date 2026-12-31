@@ -7,15 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 class Skill extends Model
 {
     protected $fillable = [
-        'name',
         'category',
-        'proficiency',
+        'skills',
+        'icon',
+        'short_description',
         'sort_order',
         'is_active',
     ];
 
     protected $casts = [
-        'proficiency' => 'integer',
         'sort_order' => 'integer',
         'is_active' => 'boolean',
     ];
